@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_TIMEOUT_MS, health, shorten } from '@/lib/api'
+import {
+  buildAuthHeader,
+  clearStoredCredentials,
+  storeCredentials,
+  type AuthCredentials,
+} from '@/lib/auth'
 
 const okResponse = (body: unknown, init?: ResponseInit): Response =>
   new Response(JSON.stringify(body), {
@@ -14,11 +20,13 @@ describe('api client', () => {
   beforeEach(() => {
     fetchSpy.mockReset()
     vi.stubGlobal('fetch', fetchSpy)
+    clearStoredCredentials()
   })
 
   afterEach(() => {
     vi.useRealTimers()
     vi.unstubAllGlobals()
+    clearStoredCredentials()
   })
 
   it('returns health status when request succeeds', async () => {
@@ -33,6 +41,19 @@ describe('api client', () => {
       }),
     )
     expect(result).toEqual({ status: 'ok' })
+  })
+
+  it('includes basic authorization header when credentials are stored', async () => {
+    const credentials: AuthCredentials = { username: 'hammy', password: 'wheel' }
+    storeCredentials(credentials)
+    fetchSpy.mockResolvedValueOnce(okResponse({ status: 'ok' }))
+
+    await health()
+
+    const lastCall = fetchSpy.mock.calls.at(-1)
+    const init = lastCall?.[1]
+    const headers = new Headers(init?.headers)
+    expect(headers.get('Authorization')).toBe(buildAuthHeader(credentials))
   })
 
   it('throws ApiError when request fails with non-ok status', async () => {

@@ -1,3 +1,5 @@
+import { getAuthorizationHeader } from '@/lib/auth'
+
 const DEFAULT_TIMEOUT_MS = 3_000
 const DEFAULT_API_BASE = 'http://localhost:7000'
 
@@ -94,10 +96,22 @@ const request = async <T>(
   { timeoutMs = DEFAULT_TIMEOUT_MS, headers, body, method = 'GET', ...init }: RequestOptions = {},
 ): Promise<T> => {
   const hasJsonBody = body !== undefined && body !== null
-  const requestHeaders: HeadersInit = {
-    Accept: 'application/json',
-    ...(headers ?? {}),
-    ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}),
+  const requestHeaders = new Headers({ Accept: 'application/json' })
+
+  if (headers) {
+    const incoming = new Headers(headers)
+    incoming.forEach((value, key) => {
+      requestHeaders.set(key, value)
+    })
+  }
+
+  if (hasJsonBody) {
+    requestHeaders.set('Content-Type', 'application/json')
+  }
+
+  const authorization = getAuthorizationHeader()
+  if (authorization) {
+    requestHeaders.set('Authorization', authorization)
   }
 
   const { signal, cancel } = withTimeoutSignal(timeoutMs)

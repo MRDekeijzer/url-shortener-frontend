@@ -21,12 +21,16 @@ interface HealthHook extends HealthState {
   pollIntervalMs: number
 }
 
+interface UseHealthOptions {
+  enabled?: boolean
+}
+
 const HEALTH_POLL_INTERVAL_MS = 30_000
 const MAX_MANUAL_RETRIES = 2
 
 const initialState: HealthState = {
   status: 'checking',
-  isChecking: true,
+  isChecking: false,
   message: undefined,
   lastCheckedAt: undefined,
   error: undefined,
@@ -48,7 +52,7 @@ const describeHealthError = (error: unknown): string => {
   return descriptions[error.kind]
 }
 
-const useHealth = (): HealthHook => {
+const useHealth = ({ enabled = true }: UseHealthOptions = {}): HealthHook => {
   const [state, setState] = useState<HealthState>(initialState)
   const [manualAttempts, setManualAttempts] = useState<number>(0)
   const stateRef = useRef<HealthState>(initialState)
@@ -60,6 +64,10 @@ const useHealth = (): HealthHook => {
 
   const runCheck = useCallback(
     async (source: HealthCheckSource): Promise<boolean> => {
+      if (!enabled) {
+        return false
+      }
+
       if (checkingRef.current) {
         return stateRef.current.status === 'healthy'
       }
@@ -113,11 +121,17 @@ const useHealth = (): HealthHook => {
         checkingRef.current = false
       }
     },
-    [],
+    [enabled],
   )
 
+  const resetState = useCallback(() => {
+    checkingRef.current = false
+    setManualAttempts(0)
+    setState(initialState)
+  }, [])
+
   const retry = useCallback(async (): Promise<boolean> => {
-    if (manualAttempts >= MAX_MANUAL_RETRIES || checkingRef.current) {
+    if (!enabled || manualAttempts >= MAX_MANUAL_RETRIES || checkingRef.current) {
       return false
     }
 
@@ -126,14 +140,19 @@ const useHealth = (): HealthHook => {
 
     const didRecover = await runCheck('manual')
     return didRecover
-  }, [manualAttempts, runCheck])
+  }, [enabled, manualAttempts, runCheck])
 
   useEffect(() => {
+    if (!enabled) {
+      resetState()
+      return
+    }
+
     void runCheck('initial')
-  }, [runCheck])
+  }, [enabled, resetState, runCheck])
 
   useEffect(() => {
-    if (state.status === 'healthy') {
+    if (!enabled || state.status === 'healthy') {
       return
     }
 
@@ -144,15 +163,15 @@ const useHealth = (): HealthHook => {
     return (): void => {
       globalThis.clearInterval(intervalId)
     }
-  }, [runCheck, state.status])
+  }, [enabled, runCheck, state.status])
 
   const { canRetry, attemptsRemaining } = useMemo(() => {
     const remaining = Math.max(0, MAX_MANUAL_RETRIES - manualAttempts)
     return {
-      canRetry: manualAttempts < MAX_MANUAL_RETRIES,
+      canRetry: enabled && manualAttempts < MAX_MANUAL_RETRIES,
       attemptsRemaining: remaining,
     }
-  }, [manualAttempts])
+  }, [enabled, manualAttempts])
 
   return {
     ...state,
@@ -165,4 +184,4 @@ const useHealth = (): HealthHook => {
 }
 
 export { useHealth, MAX_MANUAL_RETRIES, HEALTH_POLL_INTERVAL_MS }
-export type { HealthStatus, HealthState, HealthHook }
+export type { HealthStatus, HealthState, HealthHook, UseHealthOptions }

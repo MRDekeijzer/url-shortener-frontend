@@ -1,7 +1,18 @@
 import { expect, test } from '@playwright/test'
 
+const credentials = {
+  username: 'tester',
+  password: 'squeak-secret',
+}
+
+const expectedAuthHeader = `Basic ${Buffer.from(
+  `${credentials.username}:${credentials.password}`,
+).toString('base64')}`
+
 test('user can shorten a URL and view history', async ({ page }) => {
   await page.route('**/api/health', async (route) => {
+    expect(route.request().headerValue('authorization')).toBe(expectedAuthHeader)
+
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -13,6 +24,8 @@ test('user can shorten a URL and view history', async ({ page }) => {
     const request = route.request()
 
     if (request.method() === 'POST') {
+      expect(request.headerValue('authorization')).toBe(expectedAuthHeader)
+
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -27,6 +40,12 @@ test('user can shorten a URL and view history', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByRole('heading', { name: /Shorter links/ })).toBeVisible()
+
+  await page.getByLabel('Username').fill(credentials.username)
+  await page.getByLabel('Password').fill(credentials.password)
+  await page.getByRole('button', { name: 'Save credentials' }).click()
+
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
 
   const input = page.getByLabel('URL to shorten')
   await input.fill('https://example.com/hamsters')

@@ -1,5 +1,6 @@
 import { createContext, type ReactElement, type ReactNode, useContext } from 'react'
 import { useHealth } from '@/hooks/useHealth'
+import { useAuthContext } from './AuthProvider'
 
 type HealthContextValue = ReturnType<typeof useHealth>
 
@@ -10,7 +11,8 @@ interface HealthProviderProps {
 }
 
 const HealthProvider = ({ children }: HealthProviderProps): ReactElement => {
-  const value = useHealth()
+  const { isAuthenticated } = useAuthContext()
+  const value = useHealth({ enabled: isAuthenticated })
   return <HealthContext.Provider value={value}>{children}</HealthContext.Provider>
 }
 

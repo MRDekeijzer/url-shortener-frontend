@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
+import { AuthProvider } from './AuthProvider'
 import { HealthProvider } from './HealthProvider'
 
 interface AppProvidersProps {
@@ -6,7 +7,11 @@ interface AppProvidersProps {
 }
 
 const AppProviders = ({ children }: AppProvidersProps): ReactElement => {
-  return <HealthProvider>{children}</HealthProvider>
+  return (
+    <AuthProvider>
+      <HealthProvider>{children}</HealthProvider>
+    </AuthProvider>
+  )
 }
 
 export { AppProviders }
