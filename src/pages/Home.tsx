@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ReactElement } from 'react'
 import { useHealthContext } from '@/providers/HealthProvider'
 import { useShorten } from '@/hooks/useShorten'
 import { useOnline } from '@/hooks/useOnline'
@@ -11,7 +12,7 @@ import { QrModal } from '@/components/QrModal'
 import { Button } from '@/components/Button'
 import type { ShortenActionResult } from '@/hooks/useShorten'
 
-const HomePage = (): JSX.Element => {
+const HomePage = (): ReactElement => {
   const health = useHealthContext()
   const online = useOnline()
   const {

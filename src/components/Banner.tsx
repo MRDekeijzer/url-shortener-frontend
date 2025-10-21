@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import {
   AlertTriangle,
   Info,
@@ -41,7 +41,7 @@ const Banner = ({
   action,
   variant = 'info',
   className,
-}: BannerProps): JSX.Element => {
+}: BannerProps): ReactElement => {
   const Icon = iconMap[variant]
 
   return (

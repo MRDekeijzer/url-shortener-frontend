@@ -1,15 +1,18 @@
 const MAX_URL_LENGTH = 2_048
 const ALLOWED_PROTOCOLS = new Set(['http:', 'https:'])
 
-enum UrlValidationErrorCode {
-  Required = 'required',
-  TooLong = 'too_long',
-  Invalid = 'invalid',
-  Protocol = 'protocol',
-}
+const UrlValidationErrorCode = {
+  Required: 'required',
+  TooLong: 'too_long',
+  Invalid: 'invalid',
+  Protocol: 'protocol',
+} as const
+
+type UrlValidationErrorCodeValue =
+  (typeof UrlValidationErrorCode)[keyof typeof UrlValidationErrorCode]
 
 interface UrlValidationError {
-  code: UrlValidationErrorCode
+  code: UrlValidationErrorCodeValue
   message: string
 }
 
@@ -71,6 +74,7 @@ export {
   MAX_URL_LENGTH,
   UrlValidationErrorCode,
   type UrlValidationError,
+  type UrlValidationErrorCodeValue,
   type UrlValidationResult,
 }
 

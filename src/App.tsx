@@ -1,7 +1,8 @@
+import type { ReactElement } from 'react'
 import { AppProviders } from './providers/AppProviders'
 import { HomePage } from './pages/Home'
 
-const App = (): JSX.Element => {
+const App = (): ReactElement => {
   return (
     <AppProviders>
       <HomePage />

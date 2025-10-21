@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { createContext, type ReactElement, type ReactNode, useContext } from 'react'
 import { useHealth } from '@/hooks/useHealth'
 
 type HealthContextValue = ReturnType<typeof useHealth>
@@ -9,7 +9,7 @@ interface HealthProviderProps {
   children: ReactNode
 }
 
-const HealthProvider = ({ children }: HealthProviderProps): JSX.Element => {
+const HealthProvider = ({ children }: HealthProviderProps): ReactElement => {
   const value = useHealth()
   return <HealthContext.Provider value={value}>{children}</HealthContext.Provider>
 }
@@ -25,4 +25,3 @@ const useHealthContext = (): HealthContextValue => {
 export { HealthProvider }
 /* eslint-disable-next-line react-refresh/only-export-components */
 export { useHealthContext }
-

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ReactElement } from 'react'
 import { Copy, ExternalLink, QrCode, Check } from 'lucide-react'
 import { Button } from './Button'
 import { copyText } from '@/lib/clipboard'
@@ -12,7 +13,7 @@ interface ResultCardProps {
 
 type CopyStatus = 'idle' | 'success' | 'error'
 
-const ResultCard = ({ result, onShowQr }: ResultCardProps): JSX.Element => {
+const ResultCard = ({ result, onShowQr }: ResultCardProps): ReactElement => {
   const [linkStatus, setLinkStatus] = useState<CopyStatus>('idle')
   const [codeStatus, setCodeStatus] = useState<CopyStatus>('idle')
 

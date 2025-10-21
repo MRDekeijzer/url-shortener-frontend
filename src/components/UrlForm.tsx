@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactElement } from 'react'
 import { Link2 } from 'lucide-react'
 import { Button } from './Button'
 import { Input } from './Input'
@@ -29,7 +29,7 @@ const UrlForm = ({
   isSubmitting,
   attemptsRemaining,
   maxAttempts,
-}: UrlFormProps): JSX.Element => {
+}: UrlFormProps): ReactElement => {
   const [value, setValue] = useState<string>('')
   const [clientErrors, setClientErrors] = useState<Array<UrlValidationError>>([])
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
@@ -88,7 +88,7 @@ const UrlForm = ({
           Shorten a URL
         </h2>
         <p className="mt-1 text-sm text-brand-amber/80">
-          CodingHamsters keeps only the essentials. No accounts, no tracking—just clean, reliable
+          CodingHamsters keeps only the essentials. No accounts, no tracking-just clean, reliable
           links.
         </p>
       </div>

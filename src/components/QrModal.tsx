@@ -18,7 +18,7 @@ interface QrModalProps {
 const QrModal = ({ open, shortUrl, onClose }: QrModalProps): ReactPortal | null => {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const downloadButtonRef = useRef<HTMLButtonElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>()
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
     if (!open) {

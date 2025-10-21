@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { ReactElement } from 'react'
 import { Clock, Copy, ExternalLink, Check } from 'lucide-react'
 import { Button } from './Button'
 import { copyText } from '@/lib/clipboard'
@@ -8,7 +9,7 @@ interface HistoryListProps {
   entries: Array<HistoryEntry>
 }
 
-const HistoryList = ({ entries }: HistoryListProps): JSX.Element => {
+const HistoryList = ({ entries }: HistoryListProps): ReactElement => {
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const handleCopy = async (entry: HistoryEntry): Promise<void> => {

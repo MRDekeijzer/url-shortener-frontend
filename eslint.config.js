@@ -8,9 +8,9 @@ import tseslint from 'typescript-eslint'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import { defineConfig } from 'eslint/config'
 
-const testFilePatterns = [
-  'tests/**/*.{ts,tsx,js,jsx}',
-  '**/?(*.)+(spec|test).{ts,tsx,js,jsx}',
+const rtlTestFilePatterns = [
+  'tests/unit/**/*.{ts,tsx,js,jsx}',
+  'src/**/*.{spec,test}.{ts,tsx,js,jsx}',
   '**/__tests__/**/*.{ts,tsx,js,jsx}',
 ]
 
@@ -68,7 +68,6 @@ export default defineConfig([
     },
     plugins: {
       'testing-library': testingLibrary,
-      'jest-dom': jestDom,
     },
     rules: {
       'no-console': ['warn', { allow: ['error'] }],
@@ -100,7 +99,7 @@ export default defineConfig([
     },
   },
   {
-    files: testFilePatterns,
-    extends: [testingLibrary.configs.react, jestDom.configs['flat/recommended']],
+    files: rtlTestFilePatterns,
+    extends: [testingLibrary.configs['flat/react'], jestDom.configs['flat/recommended']],
   },
 ])

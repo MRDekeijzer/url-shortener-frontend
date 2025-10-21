@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactElement } from 'react'
 
 interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   size?: 'sm' | 'md' | 'lg'
@@ -12,7 +12,7 @@ const sizeMap: Record<NonNullable<SpinnerProps['size']>, string> = {
   lg: 'h-8 w-8 border-[3px]',
 }
 
-const Spinner = ({ size = 'md', className, srText, ...rest }: SpinnerProps): JSX.Element => {
+const Spinner = ({ size = 'md', className, srText, ...rest }: SpinnerProps): ReactElement => {
   const sizeClasses = sizeMap[size]
 
   return (

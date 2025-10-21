@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+coverage
+playwright-report
+Dockerfile
+docker-compose.yml
+npm-debug.log*
+*.tsbuildinfo
