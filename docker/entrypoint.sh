@@ -1,8 +1,16 @@
 #!/bin/sh
 set -eu
 
-export PORT="${PORT:-8080}"
+PORT="${PORT:-8080}"
+export PORT
 
-envsubst '\$PORT' < /etc/nginx/templates/default.conf.template > /etc/nginx/nginx.conf
+template_path=/etc/nginx/templates/default.conf.template
+rendered_config=/tmp/nginx.conf
+
+envsubst '\$PORT' < "$template_path" > "$rendered_config"
+
+if [ "${1:-}" = "nginx" ]; then
+  set -- "$@" -c "$rendered_config"
+fi
 
 exec "$@"
