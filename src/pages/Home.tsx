@@ -112,12 +112,8 @@ const HomePage = (): ReactElement => {
           </div>
 
           <h1 className="text-3xl font-semibold sm:text-4xl md:text-5xl">
-            Shorter links, cuter delivery.
+            Shorter links = better?
           </h1>
-          <p className="max-w-3xl text-base text-brand-amber/80">
-            A production-ready URL shortener crafted for fast teams. Strict validation, resilient
-            error handling, and accessible interactions without telemetry, just trust.
-          </p>
         </header>
 
         {!auth.isAuthenticated ? (

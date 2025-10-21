@@ -88,8 +88,7 @@ const UrlForm = ({
           Shorten a URL
         </h2>
         <p className="mt-1 text-sm text-brand-amber/80">
-          CodingHamsters keeps only the essentials. No accounts, no tracking-just clean, reliable
-          links.
+          CodingHamsters keeps only the essentials, no tracking, just your link and a shorter one.
         </p>
       </div>
 
