@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-gradient-to-br from-brand-charcoal via-brand-slate to-brand-charcoal text-brand-glow antialiased font-sans;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  a {
+    @apply text-brand-amber underline-offset-4 transition-colors duration-150 ease-in-out;
+  }
+
+  a:hover {
+    @apply text-brand-glow;
+  }
+}
